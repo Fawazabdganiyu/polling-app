@@ -19,3 +19,6 @@ export { PollCard } from './polls/poll-card';
 
 // Navigation
 export { Navigation } from './navigation';
+
+// Auth Components
+export { ProtectedRoute } from './auth/protected-route';

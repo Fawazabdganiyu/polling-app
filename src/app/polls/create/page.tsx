@@ -1,7 +1,8 @@
 import { CreatePollForm } from '@/components/forms/create-poll-form';
 import { CreatePollData } from '@/types';
+import { ProtectedRoute } from '@/components/auth/protected-route';
 
-export default function CreatePollPage() {
+function CreatePollContent() {
   const handleCreatePoll = async (data: CreatePollData) => {
     // TODO: Implement poll creation logic
     console.log('Creating poll:', data);
@@ -25,5 +26,13 @@ export default function CreatePollPage() {
         <CreatePollForm onSubmit={handleCreatePoll} />
       </div>
     </div>
+  );
+}
+
+export default function CreatePollPage() {
+  return (
+    <ProtectedRoute>
+      <CreatePollContent />
+    </ProtectedRoute>
   );
 }
