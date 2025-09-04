@@ -21,8 +21,6 @@ export interface Poll {
   options: PollOption[];
   createdBy: string;
   isActive: boolean;
-  allowMultipleVotes: boolean;
-  expiresAt?: Date;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -40,6 +38,4 @@ export interface CreatePollData {
   description?: string;
   question: string;
   options: string[];
-  allowMultipleVotes: boolean;
-  expiresAt?: Date;
 }
