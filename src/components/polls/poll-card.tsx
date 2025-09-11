@@ -1,6 +1,7 @@
 'use client';
 
 import { Poll } from '@/types';
+import { submitVote } from '@/lib/actions/poll-actions';
 import {
   Card,
   CardContent,
@@ -10,26 +11,43 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Vote } from 'lucide-react';
+import { useState } from 'react';
 
 interface PollCardProps {
   poll: Poll;
-  onVote?: (optionId: string) => void;
   showVoteButton?: boolean;
+  isVotingPage?: boolean;
 }
 
 export function PollCard({
   poll,
-  onVote,
   showVoteButton = true,
+  isVotingPage = false,
 }: PollCardProps) {
+  const [isVoting, setIsVoting] = useState(false);
+
   const totalVotes = poll.options.reduce(
     (sum, option) => sum + option.votes,
     0
   );
 
-  const handleVote = (optionId: string) => {
-    if (onVote) {
-      onVote(optionId);
+  const handleVote = async (optionId: string) => {
+    if (!isVotingPage) return;
+
+    setIsVoting(true);
+    try {
+      const result = await submitVote(poll.id, optionId);
+      if (result.success) {
+        // Refresh the page to show updated results
+        window.location.reload();
+      } else {
+        console.error('Vote failed:', result.error);
+        // You could show a toast notification here
+      }
+    } catch (error) {
+      console.error('Error voting:', error);
+    } finally {
+      setIsVoting(false);
     }
   };
 
@@ -62,15 +80,16 @@ export function PollCard({
                     style={{ width: `${percentage}%` }}
                   />
                 </div>
-                {showVoteButton && (
+                {showVoteButton && isVotingPage && (
                   <Button
                     size="sm"
                     variant="outline"
                     onClick={() => handleVote(option.id)}
+                    disabled={isVoting}
                     className="w-full"
                   >
                     <Vote className="w-4 h-4 mr-2" />
-                    Vote
+                    {isVoting ? 'Voting...' : 'Vote'}
                   </Button>
                 )}
               </div>

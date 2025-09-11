@@ -6,7 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { Plus, X } from 'lucide-react';
-import { updatePoll, type PollWithOptions } from '@/lib/actions/poll-actions';
+import { updatePoll } from '@/lib/actions/poll-actions';
+import type { PollWithOptions } from '@/lib/types/poll-actions.types';
 import { useAuth } from '@/contexts/auth-context';
 
 interface EditPollFormProps {

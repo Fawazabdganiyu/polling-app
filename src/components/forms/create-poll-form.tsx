@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -37,7 +36,6 @@ export function CreatePollForm({
   const [success, setSuccess] = useState(false);
 
   const { user } = useAuth();
-  const router = useRouter();
 
   const addOption = () => {
     setFormData((prev) => ({

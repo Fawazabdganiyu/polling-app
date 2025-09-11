@@ -12,11 +12,8 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import {
-  type PollWithOptions,
-  submitVote,
-  checkUserVote,
-} from '@/lib/actions/poll-actions';
+import { submitVote, checkUserVote } from '@/lib/actions/poll-actions';
+import type { PollWithOptions } from '@/lib/types/poll-actions.types';
 import Link from 'next/link';
 import { ArrowLeft, Edit, BarChart3 } from 'lucide-react';
 
