@@ -14,43 +14,10 @@ interface DashboardContentProps {
 }
 
 /**
- * Main dashboard content component for authenticated users
+ * Renders the main client-side dashboard UI for managing polls.
  *
- * WHY: Provides the primary user interface for poll management and overview.
- * This is the central hub where users manage their polling activity, view
- * statistics, and navigate to poll creation/editing. Essential for user
- * engagement and content management workflows.
- *
- * CONTEXT: Rendered within the dashboard page after successful authentication.
- * Integrates with auth context for user identification and displays both
- * user-owned polls and community polls. Serves as the main navigation hub
- * for poll-related activities.
- *
- * ASSUMPTIONS:
- * - User is authenticated (auth context provides valid user data)
- * - Polls array contains properly formatted PollWithOptions data
- * - Auth context is available and properly initialized
- * - Poll ownership is determined by created_by field matching user.id
- *
- * EDGE CASES:
- * - Empty polls array -> displays appropriate empty state messages
- * - User with no created polls -> shows "no polls yet" message
- * - No active community polls -> shows "no other polls" message
- * - Auth context loading -> may show undefined user temporarily
- * - Network issues -> relies on server component error handling
- *
- * PERFORMANCE CONSIDERATIONS:
- * - Uses useMemo for expensive filtering operations
- * - Memoizes userPolls and otherPolls to prevent unnecessary recalculations
- * - Vote counting is computed on-demand but could benefit from caching
- *
- * CONNECTS TO:
- * - Auth context: Gets current user for poll ownership filtering
- * - Poll creation: Links to /polls/create for new poll creation
- * - Poll editing: Links to /polls/[id]/edit for poll modifications
- * - Poll viewing: Links to /polls/[id] for poll detail pages
- * - Delete functionality: Integrates DeletePollButton for poll removal
- * - Dashboard server: Receives polls data from server component
+ * WHY: Provides the interactive user interface for the dashboard.
+ * CONNECTS TO: Receives poll data from DashboardServer, links to create/edit/delete pages.
  */
 export function DashboardContent({ polls }: DashboardContentProps) {
   const { user } = useAuth();
